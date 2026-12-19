@@ -13,6 +13,11 @@ return [
         'logo_dark_url' => env('USERSAU_LOGO_DARK_URL'),
         'favicon_url' => env('USERSAU_FAVICON_URL'),
     ],
+    'management' => [
+        'host' => env('USERSAU_HOST'),
+        'client_id' => env('USERSAU_MANAGEMENT_CLIENT_ID'),
+        'client_secret' => env('USERSAU_MANAGEMENT_CLIENT_SECRET'),
+    ],
     'after_login_url' => '/dashboard',
     'after_logout_url' => '/',
     'after_register_url' => '/dashboard',

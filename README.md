@@ -356,7 +356,7 @@ For support, please contact [opensource@users.au](mailto:opensource@users.au) or
 
 ## Account-wide identity preferences
 
-The starter uses SDK 2.1 / Socialite provider 2 on PHP ^8.5.12 and Laravel ^12.70.0. It imports scoped standard claims, applies account locale/theme/timezone and provides a CSRF-protected versioned writeback form. See [identity preferences](docs/identity-preferences.md) for migrations, scopes, conflicts, credential handling and rollout.
+The starter uses Laravel SDK 3.x and Socialite provider 2 on PHP 8.5.12 or later in the 8.x line and Laravel 12. It imports scoped standard claims, applies account locale/theme/timezone and provides a CSRF-protected versioned writeback form. See [identity preferences](docs/identity-preferences.md) for migrations, scopes, conflicts, credential handling and rollout.
 
 ## PAR, branding and return navigation
 
@@ -365,3 +365,19 @@ Login uses confidential server-to-server PAR with S256 PKCE. Application configu
 Upgrade Auth and run tenant migrations first; enable PAR for existing OAuth applications (new confidential authorization-code applications enable it by default). Configure the tenant's default sign-in return URL as this application's `/auth/usersau/redirect` entry for users who open Auth login directly. This entry starts authorization; `/auth/usersau/callback` completes it and must not be used as a Logo link.
 
 Fixed tenant return addresses remain fallbacks when there is no application context. Explicit account management stays in Profile after authentication. Each context is single-use at entry, browser-bound and valid for one hour after entry; a new account visit gets a new context. Secrets and branding sources belong on the backend. This branch requires the matching updated SDK and is not a production deployment.
+
+## Manage Users.au users from Laravel
+
+Create a **Server application** in the Users.au project and grant the user management operations your backend needs. Set `USERSAU_MANAGEMENT_CLIENT_ID` and `USERSAU_MANAGEMENT_CLIENT_SECRET` in your private environment. The client uses the existing `USERSAU_HOST` for the project's HTTPS identity origin.
+
+Resolve the SDK client from an Artisan command, a job, or a controller that already enforces the operator's policy for the requested action. The starter's ordinary sign-in grants application access. Define your staff roles and authorization before exposing management operations over HTTP.
+
+```php
+use Usersau\UsersauLaravelClient\Management\UserManagementClient;
+
+$users = app(UserManagementClient::class);
+$page = $users->listUsers(['status' => 'active', 'limit' => 25]);
+$created = $users->inviteUser(['name' => 'Sam Lee', 'email' => 'sam@example.com']);
+```
+
+The client also supports `getUser`, `updateUser`, `blockUser`, `unblockUser` and `resendInvitation`. Use `$page['next_cursor']` for the next page and check `$created['invitation_status']` before reporting an invitation as sent. Keep the returned ID to retry delivery. [User Management API reference](https://docs.users.au/guide/api-reference#user-management)
