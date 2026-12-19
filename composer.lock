@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "079e4df55e6d75c99304182096fc313f",
+    "content-hash": "8d532b9503d3aef3949a70ff0e835851",
     "packages": [
         {
             "name": "brick/math",
@@ -6576,16 +6576,16 @@
         },
         {
             "name": "users-au/laravel-client",
-            "version": "dev-codex/user-management-sdk",
+            "version": "v3.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Users-au/laravel-client.git",
-                "reference": "34e04491950c28c9e169132d816032e1df5d1c2e"
+                "reference": "c2e8eb8c83c8a256444d824735efc57f816cdd09"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Users-au/laravel-client/zipball/34e04491950c28c9e169132d816032e1df5d1c2e",
-                "reference": "34e04491950c28c9e169132d816032e1df5d1c2e",
+                "url": "https://api.github.com/repos/Users-au/laravel-client/zipball/c2e8eb8c83c8a256444d824735efc57f816cdd09",
+                "reference": "c2e8eb8c83c8a256444d824735efc57f816cdd09",
                 "shasum": ""
             },
             "require": {
@@ -6660,10 +6660,10 @@
             "description": "Users.au Laravel Client",
             "homepage": "https://github.com/users-au/laravel-client",
             "support": {
-                "source": "https://github.com/Users-au/laravel-client/tree/codex/user-management-sdk",
+                "source": "https://github.com/Users-au/laravel-client/tree/v3.2.0",
                 "issues": "https://github.com/Users-au/laravel-client/issues"
             },
-            "time": "2026-12-18T23:10:07+00:00"
+            "time": "2026-12-19T00:07:02+00:00"
         },
         {
             "name": "users-au/socialite-provider",
@@ -9567,18 +9567,9 @@
             "time": "2025-11-17T20:03:58+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "users-au/laravel-client",
-            "version": "dev-codex/user-management-sdk",
-            "alias": "3.2.0",
-            "alias_normalized": "3.2.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "users-au/laravel-client": 20
-    },
+    "stability-flags": {},
     "prefer-stable": true,
     "prefer-lowest": false,
     "platform": {
